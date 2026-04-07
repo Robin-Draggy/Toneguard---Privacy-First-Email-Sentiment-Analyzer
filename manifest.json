@@ -1,0 +1,16 @@
+{
+    "name": "ToneGuard",
+    "short_name": "ToneGuard",
+    "description": "Privacy-first email sentiment analyzer",
+    "start_url": ".",
+    "display": "standalone",
+    "theme_color": "#667eea",
+    "background_color": "#ffffff",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        }
+    ]
+}

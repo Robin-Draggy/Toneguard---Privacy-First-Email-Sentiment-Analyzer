@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToneGuard - Privacy-First Email Sentiment Analyzer</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ ToneGuard</h1>
+            <p class="tagline">Analyze your email tone — 100% private, no cloud, no tracking</p>
+            <div class="privacy-badge">
+                🔒 Everything runs locally in your browser
+            </div>
+        </header>
+
+        <main>
+            <div class="editor-section">
+                <label for="emailInput">✍️ Your email draft</label>
+                <textarea 
+                    id="emailInput" 
+                    placeholder="Write your email here...&#10;&#10;Example:&#10;Hey team, this report is completely wrong. Fix it immediately.&#10;&#10;Or try a friendly version:&#10;Hi team, could you please review the report when you get a chance? Thanks!"
+                    rows="8"
+                ></textarea>
+                
+                <div class="stats-bar">
+                    <span id="charCount">0 characters</span>
+                    <span id="wordCount">0 words</span>
+                    <button id="clearBtn" class="clear-btn">Clear</button>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <div class="loading-indicator" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <span>Loading AI model (once, then it's cached)...</span>
+                </div>
+
+                <div id="analysisResults" style="display: none;">
+                    <div class="sentiment-card">
+                        <h3>Sentiment Analysis</h3>
+                        <div class="sentiment-meter">
+                            <div class="sentiment-fill" id="sentimentFill"></div>
+                        </div>
+                        <div class="sentiment-labels">
+                            <span>😠 Negative</span>
+                            <span>😐 Neutral</span>
+                            <span>😊 Positive</span>
+                        </div>
+                        <div class="sentiment-score" id="sentimentScore"></div>
+                    </div>
+
+                    <div class="toxicity-card">
+                        <h3>⚠️ Toxicity Detection</h3>
+                        <div class="toxicity-level" id="toxicityLevel">
+                            <div class="toxicity-bar" id="toxicityBar"></div>
+                        </div>
+                        <div id="toxicityWarning" class="warning-message"></div>
+                    </div>
+
+                    <div class="tone-card">
+                        <h3>💼 Tone Assessment</h3>
+                        <div class="tone-badges" id="toneBadges">
+                            <span class="tone-badge" data-tone="professional">Professional</span>
+                            <span class="tone-badge" data-tone="casual">Casual</span>
+                            <span class="tone-badge" data-tone="neutral">Neutral</span>
+                        </div>
+                        <div id="toneAdvice" class="tone-advice"></div>
+                    </div>
+
+                    <div class="suggestions-card">
+                        <h3>💡 Quick Rewrite Suggestions</h3>
+                        <div id="suggestions"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>⚡ Runs entirely on TensorFlow.js • Your text never leaves this page • No data stored</p>
+            <p><a href="#" id="downloadReport">📊 Download sentiment report (PDF)</a></p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.15.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/toxicity@1.2.2/dist/toxicity.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
